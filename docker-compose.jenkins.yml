@@ -4,6 +4,8 @@ services:
     image: jenkins-docker:lts
     container_name: jenkins
     user: root
+    environment:
+      JAVA_OPTS: "-Djdk.lang.Process.launchMechanism=VFORK"
     ports:
       - "8080:8080"
       - "50000:50000"
@@ -14,3 +16,4 @@ services:
 
 volumes:
   jenkins_home:
+
