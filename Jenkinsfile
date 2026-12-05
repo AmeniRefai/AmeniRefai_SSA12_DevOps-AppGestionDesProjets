@@ -20,6 +20,20 @@ pipeline {
             }
         }
 
+        stage('Analyse SonarQube') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    dir('backend') {
+                        sh '''
+                            ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                            -DskipTests \
+                            -Dsonar.projectKey=backend
+                        '''
+                    }
+                }
+            }
+        }
+
         stage('Archivage du livrable') {
             steps {
                 archiveArtifacts artifacts: 'backend/target/*.jar',
