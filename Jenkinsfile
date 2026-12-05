@@ -24,7 +24,16 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     dir('backend') {
-                        sh 'getent hosts sonarqube && curl -s --connect-timeout 5 http://sonarqube:9000/api/system/status'
+                        sh '''
+    echo "=== HOSTNAME ==="
+    hostname
+    echo "=== DNS CONFIGURATION ==="
+    cat /etc/resolv.conf
+    echo "=== SONARQUBE DNS ==="
+    getent hosts sonarqube || echo "DNS_FAILED"
+    echo "=== SONARQUBE CONNECTION ==="
+    curl -v --connect-timeout 5 http://sonarqube:9000/api/system/status || true
+'''
                         sh '''
                             ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:3.11.0.3922:sonar \
                             -DskipTests \
