@@ -25,7 +25,7 @@ pipeline {
                 withSonarQubeEnv('SonarQube') {
                     dir('backend') {
                         sh '''
-                            ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                            ./mvnw org.sonarsource.scanner.maven:3.11.0.3922:sonar \
                             -DskipTests \
                             -Dsonar.projectKey=backend
                         '''
